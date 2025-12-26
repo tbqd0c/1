@@ -1,25 +1,11 @@
 'use client';
 
 import { memo } from 'react';
-import { useBackground } from '@/lib/backgroundContext';
 
 export const SharedBackground = memo(() => {
-  const { backgroundUrl, isLoaded, setLoaded } = useBackground();
-
   return (
-    <div className="fixed inset-0 z-0 pointer-events-none bg-gradient-to-br from-[#0f172a] via-[#1e1b4b] to-[#312e81]">
-      {backgroundUrl && (
-        <img
-          src={backgroundUrl}
-          alt="background"
-          className={`w-full h-full object-cover transition-opacity duration-1000 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}
-          loading="lazy"
-          decoding="async"
-          fetchPriority="low"
-          onLoad={setLoaded}
-          style={{ willChange: 'opacity' }}
-        />
-      )}
+    <div className="fixed inset-0 z-0 pointer-events-none bg-background">
+      <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-slate-950 dark:via-blue-950 dark:to-indigo-950" />
     </div>
   );
 });

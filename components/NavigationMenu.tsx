@@ -39,19 +39,19 @@ export const NavigationMenu = memo(({ isOpen, onClose }: NavigationMenuProps) =>
       />
 
       <div
-        className="relative w-[280px] h-full bg-black/40 border-l border-white/20 shadow-2xl overflow-hidden flex flex-col"
+        className="relative w-[280px] h-full bg-card border-l border-border shadow-2xl overflow-hidden flex flex-col"
         style={{
           animation: 'slideInRight 0.3s ease-out',
           willChange: 'transform'
         }}
       >
-        <div className="p-4 border-b border-white/10 bg-black/40 backdrop-blur-xl flex items-center justify-between shrink-0">
-          <h3 className="text-[17px] font-semibold text-white tracking-tight drop-shadow-md">
+        <div className="p-4 border-b border-border bg-card/95 backdrop-blur-xl flex items-center justify-between shrink-0">
+          <h3 className="text-[17px] font-semibold text-foreground tracking-tight">
             导航菜单
           </h3>
           <button
             onClick={onClose}
-            className="bg-white/10 p-1.5 rounded-full text-white/60 hover:bg-white/20 active:scale-95 transition-all touch-manipulation"
+            className="bg-accent p-1.5 rounded-full text-muted-foreground hover:bg-accent/80 active:scale-95 transition-all touch-manipulation"
           >
             <Icon name="close" className="w-4 h-4" />
           </button>
@@ -67,14 +67,14 @@ export const NavigationMenu = memo(({ isOpen, onClose }: NavigationMenuProps) =>
                 onClick={onClose}
                 className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-xl transition-all duration-200 active:scale-[0.98] touch-manipulation border ${
                   isActive
-                    ? 'bg-white/10 border-white/10 shadow-lg text-[#409CFF] font-semibold'
-                    : 'bg-transparent border-transparent text-white/80 active:bg-white/10'
+                    ? 'bg-accent border-border shadow-lg text-primary font-semibold'
+                    : 'bg-transparent border-transparent text-muted-foreground hover:bg-accent/50'
                 }`}
               >
-                <div className={`p-1.5 rounded-lg ${isActive ? 'bg-[#007AFF]/20' : 'bg-white/10'}`}>
-                  <Icon name={item.icon} className={`w-4 h-4 ${isActive ? 'text-[#409CFF]' : 'text-white/50'}`} />
+                <div className={`p-1.5 rounded-lg ${isActive ? 'bg-primary/20' : 'bg-muted'}`}>
+                  <Icon name={item.icon} className={`w-4 h-4 ${isActive ? 'text-primary' : 'text-muted-foreground'}`} />
                 </div>
-                <span className="text-[16px] tracking-tight drop-shadow-sm">{item.label}</span>
+                <span className="text-[16px] tracking-tight">{item.label}</span>
               </Link>
             );
           })}
@@ -95,9 +95,9 @@ NavigationMenu.displayName = 'NavigationMenu';
 export const MenuButton = memo(({ onClick }: { onClick: () => void }) => (
   <button
     onClick={onClick}
-    className="p-1.5 rounded-full bg-black/40 border border-white/20 shadow-lg transition-all duration-200 active:scale-95 touch-manipulation hover:bg-black/50"
+    className="p-1.5 rounded-full bg-card border border-border shadow-lg transition-all duration-200 active:scale-95 touch-manipulation hover:bg-accent"
   >
-    <Icon name="menu" className="w-5 h-5 text-white drop-shadow-md" />
+    <Icon name="menu" className="w-5 h-5 text-foreground" />
   </button>
 ));
 MenuButton.displayName = 'MenuButton';

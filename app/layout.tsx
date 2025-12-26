@@ -39,8 +39,6 @@ export default function RootLayout({
         <meta name="application-name" content="FB创号小助手" />
         <meta name="apple-mobile-web-app-title" content="FB创号小助手" />
         <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📱</text></svg>" />
-        <link rel="preconnect" href="https://loliapi.com" />
-        <link rel="dns-prefetch" href="https://loliapi.com" />
       </head>
       <body className="antialiased">
         <BackgroundProvider>
